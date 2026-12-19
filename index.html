@@ -4,225 +4,198 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Balıkçı Harun — Menü</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=Great+Vibes&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b1722;
-      --surface: #122436;
-      --surface-soft: #182e44;
-      --text: #f4f8fb;
-      --muted: #a6bed2;
-      --accent: #38bdf8;
-      --line: rgba(255, 255, 255, 0.12);
+      --paper: #f4f1ea;
+      --paper-dark: #eae4d7;
+      --navy: #14324d;
+      --navy-deep: #0d2236;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(circle at top, rgba(56, 189, 248, 0.14), transparent 55%),
-        var(--bg);
-      color: var(--text);
-      padding: 24px 16px 56px;
-    }
-    .wrap {
-      max-width: 660px;
-      margin: 0 auto;
-    }
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 28px 20px 24px;
-      text-align: center;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
-    }
-    .logo-frame {
-      width: 176px;
-      height: 176px;
-      margin: 0 auto 16px;
-      border-radius: 999px;
-      background: #ffffff;
-      border: 4px solid var(--accent);
+      padding: 18px 12px 44px;
+      background: #0d1d2c;
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      color: var(--navy);
       display: flex;
-      align-items: center;
       justify-content: center;
-      overflow: hidden;
-      padding: 6px;
     }
-    .logo-frame img {
+    .menu-sheet {
+      position: relative;
       width: 100%;
-      height: 100%;
-      object-fit: contain;
+      max-width: 680px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255,255,255,0.55), transparent 45%),
+        linear-gradient(180deg, var(--paper) 0%, var(--paper-dark) 100%);
+      padding: 36px 28px 34px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.45);
+      border: 10px solid var(--navy);
+      outline: 3px dashed rgba(244, 241, 234, 0.72);
+      outline-offset: -7px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    /* Kırpma/daire maskesi yok: JPG dosyanın kendi oranını bozmadan gösterir */
+    .logo-img {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
       display: block;
+      margin: 0 auto 6px;
     }
-    h1 {
-      margin: 0;
-      font-size: 30px;
-      letter-spacing: 0.4px;
+    .section {
+      margin-top: 22px;
     }
-    .subtitle {
-      margin: 6px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    section {
-      margin-top: 26px;
-    }
-    .sec-title {
+    .sec-banner {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      margin: 0 0 12px;
-      padding: 0 4px 8px;
-      border-bottom: 1px solid var(--line);
+      gap: 12px;
+      margin-bottom: 12px;
     }
-    .sec-title h2 {
-      margin: 0;
-      font-size: 18px;
-      color: var(--accent);
-      letter-spacing: 0.3px;
+    .sec-banner::before,
+    .sec-banner::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: var(--navy);
+      opacity: 0.7;
     }
-    .sec-tag {
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .list {
-      display: grid;
+    .sec-pill {
+      background: var(--navy);
+      color: var(--paper);
+      padding: 7px 22px;
+      border-radius: 999px;
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 800;
+      font-size: clamp(15px, 3.6vw, 21px);
+      letter-spacing: 1.6px;
+      display: inline-flex;
+      align-items: center;
       gap: 10px;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(13, 34, 54, 0.22);
     }
-    .item {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px 16px;
+    .items {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 7px;
+    }
+    .row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      align-items: baseline;
+      gap: 8px;
+      font-size: clamp(18px, 4.4vw, 25px);
+      font-weight: 700;
+      color: var(--navy-deep);
+      line-height: 1.3;
     }
     .item-name {
-      font-size: 16px;
-      font-weight: 700;
+      flex-shrink: 0;
     }
-    .item-desc {
-      margin-top: 3px;
-      font-size: 13px;
-      color: var(--muted);
+    .dots {
+      flex: 1;
+      border-bottom: 2.5px dotted rgba(20, 50, 77, 0.55);
+      transform: translateY(-4px);
+      min-width: 18px;
     }
-    .price-slot {
-      min-width: 78px;
+    .price {
+      flex-shrink: 0;
+      min-width: 44px;
       text-align: right;
-      color: var(--muted);
       font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 1px;
-      padding: 6px 10px;
-      border-radius: 10px;
-      background: var(--surface-soft);
-      border: 1px dashed rgba(255, 255, 255, 0.16);
     }
-    footer {
-      margin-top: 32px;
+    .footer {
+      margin-top: 28px;
       text-align: center;
-      color: var(--muted);
-      font-size: 12px;
+    }
+    .afiyet {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(38px, 9vw, 58px);
+      color: var(--navy);
+      line-height: 1.05;
+      margin: 0;
+    }
+    .footer-line {
+      margin: 10px auto 0;
+      width: 78%;
+      height: 2px;
+      background: var(--navy);
+      opacity: 0.65;
+    }
+    .anchor-mark {
+      font-size: 15px;
+      line-height: 1;
+    }
+    @media (max-width: 480px) {
+      .menu-sheet {
+        padding: 24px 14px 26px;
+        border-width: 7px;
+      }
+      .sec-pill {
+        padding: 6px 14px;
+        letter-spacing: 1px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="hero">
-      <div class="logo-frame">
-        <img src="logo.jpg" alt="Balıkçı Harun Logosu" onerror="this.alt='logo.jpg bulunamadı'" />
-      </div>
-      <h1>Balıkçı Harun</h1>
-      <p class="subtitle">Eski Foça • Günlük Taze Menü</p>
+  <main class="menu-sheet">
+    <header class="header">
+      <!-- Kendi JPG dosyanın adını buraya yaz (örnek: logo.jpg) -->
+      <img src="logo.jpg" alt="Balıkçı Harun Logosu" class="logo-img" />
     </header>
 
-    <section>
-      <div class="sec-title">
-        <h2>Izgaralar</h2>
-        <span class="sec-tag">Taze pişirim</span>
+    <section class="section">
+      <div class="sec-banner">
+        <div class="sec-pill"><span class="anchor-mark">⚓</span> IZGARALAR <span class="anchor-mark">⚓</span></div>
       </div>
-      <div class="list">
-        <div class="item">
-          <div>
-            <div class="item-name">Çupra Izgara</div>
-            <div class="item-desc">Salata ile</div>
-          </div>
-          <div class="price-slot">—</div>
-        </div>
-        <div class="item">
-          <div>
-            <div class="item-name">Levrek Izgara</div>
-            <div class="item-desc">Salata ile</div>
-          </div>
-          <div class="price-slot">—</div>
-        </div>
-        <div class="item">
-          <div>
-            <div class="item-name">Sardalya Izgara</div>
-            <div class="item-desc">Porsiyon</div>
-          </div>
-          <div class="price-slot">—</div>
-        </div>
-      </div>
+      <ul class="items">
+        <li class="row"><span class="item-name">Çipura Izgara</span><span class="dots"></span><span class="price">₺</span></li>
+        <li class="row"><span class="item-name">Levrek Izgara</span><span class="dots"></span><span class="price">₺</span></li>
+        <li class="row"><span class="item-name">Köfte Izgara</span><span class="dots"></span><span class="price">₺</span></li>
+      </ul>
     </section>
 
-    <section>
-      <div class="sec-title">
-        <h2>Tavalar</h2>
-        <span class="sec-tag">Sıcak servis</span>
+    <section class="section">
+      <div class="sec-banner">
+        <div class="sec-pill"><span class="anchor-mark">⚓</span> TAVALAR <span class="anchor-mark">⚓</span></div>
       </div>
-      <div class="list">
-        <div class="item">
-          <div>
-            <div class="item-name">Hamsi Tava</div>
-            <div class="item-desc">Limon ile</div>
-          </div>
-          <div class="price-slot">—</div>
-        </div>
-        <div class="item">
-          <div>
-            <div class="item-name">İstavrit Tava</div>
-            <div class="item-desc">Porsiyon</div>
-          </div>
-          <div class="price-slot">—</div>
-        </div>
-        <div class="item">
-          <div>
-            <div class="item-name">Kalamar Tava</div>
-            <div class="item-desc">Özel sos ile</div>
-          </div>
-          <div class="price-slot">—</div>
-        </div>
-      </div>
+      <ul class="items">
+        <li class="row"><span class="item-name">Sardalya Tava</span><span class="dots"></span><span class="price">₺</span></li>
+        <li class="row"><span class="item-name">Hamsi Tava</span><span class="dots"></span><span class="price">₺</span></li>
+        <li class="row"><span class="item-name">Mezgit Tava</span><span class="dots"></span><span class="price">₺</span></li>
+        <li class="row"><span class="item-name">Midye Tava</span><span class="dots"></span><span class="price">₺</span></li>
+        <li class="row"><span class="item-name">Kalamar Tava</span><span class="dots"></span><span class="price">₺</span></li>
+      </ul>
     </section>
 
-    <section>
-      <div class="sec-title">
-        <h2>Balık Ekmek</h2>
-        <span class="sec-tag">Günlük</span>
+    <section class="section">
+      <div class="sec-banner">
+        <div class="sec-pill"><span class="anchor-mark">⚓</span> BALIK EKMEK <span class="anchor-mark">⚓</span></div>
       </div>
-      <div class="list">
-        <div class="item">
-          <div>
-            <div class="item-name">Klasik Balık Ekmek</div>
-            <div class="item-desc">Yeşillik ve soğan</div>
-          </div>
-          <div class="price-slot">—</div>
-        </div>
-        <div class="item">
-          <div>
-            <div class="item-name">Ahtapotlu / Özel Ekmek</div>
-            <div class="item-desc">Sınırlı sayıda</div>
-          </div>
-          <div class="price-slot">—</div>
-        </div>
-      </div>
+      <ul class="items">
+        <li class="row"><span class="item-name">Hamsi Ekmek</span><span class="dots"></span><span class="price">₺</span></li>
+        <li class="row"><span class="item-name">Sardalya Ekmek</span><span class="dots"></span><span class="price">₺</span></li>
+        <li class="row"><span class="item-name">Kalamar Ekmek</span><span class="dots"></span><span class="price">₺</span></li>
+        <li class="row"><span class="item-name">Mezgit Ekmek</span><span class="dots"></span><span class="price">₺</span></li>
+        <li class="row"><span class="item-name">Midye Ekmek</span><span class="dots"></span><span class="price">₺</span></li>
+        <li class="row"><span class="item-name">Köfte Ekmek</span><span class="dots"></span><span class="price">₺</span></li>
+      </ul>
     </section>
 
-    <footer>Balıkçı Harun • QR Menü</footer>
-  </div>
+    <footer class="footer">
+      <p class="afiyet">Afiyet Olsun...</p>
+      <div class="footer-line"></div>
+      <div class="anchor-mark" style="margin-top: 8px;">⚓</div>
+    </footer>
+  </main>
 </body>
 </html>
