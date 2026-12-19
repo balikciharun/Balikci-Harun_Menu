@@ -137,6 +137,36 @@
       font-size: 15px;
       line-height: 1;
     }
+    .insta-wrap {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .insta-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--navy);
+      text-decoration: none;
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(15px, 3.8vw, 18px);
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      padding: 8px 16px;
+      border: 2px solid rgba(20, 50, 77, 0.35);
+      border-radius: 999px;
+      background-color: rgba(20, 50, 77, 0.04);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .insta-box:hover {
+      background-color: rgba(20, 50, 77, 0.1);
+      transform: translateY(-1px);
+    }
+    .insta-icon {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+    }
     @media (max-width: 480px) {
       .menu-sheet {
         padding: 24px 14px 26px;
@@ -160,8 +190,8 @@
         <div class="sec-pill"><span class="anchor-mark">⚓</span> IZGARALAR <span class="anchor-mark">⚓</span></div>
       </div>
       <ul class="items">
-        <li class="row"><span class="item-name">Çipura Izgara</span><span class="dots"></span><span class="price">600 ₺</span></li>
-        <li class="row"><span class="item-name">Levrek Izgara</span><span class="dots"></span><span class="price">600 ₺</span></li>
+        <li class="row"><span class="item-name">Çipura Izgara</span><span class="dots"></span><span class="price">₺</span></li>
+        <li class="row"><span class="item-name">Levrek Izgara</span><span class="dots"></span><span class="price">₺</span></li>
         <li class="row"><span class="item-name">Köfte Izgara</span><span class="dots"></span><span class="price">₺</span></li>
       </ul>
     </section>
@@ -184,8 +214,8 @@
         <div class="sec-pill"><span class="anchor-mark">⚓</span> BALIK EKMEK <span class="anchor-mark">⚓</span></div>
       </div>
       <ul class="items">
-        <li class="row"><span class="item-name">Hamsi Ekmek</span><span class="dots"></span><span class="price">250 ₺</span></li>
-        <li class="row"><span class="item-name">Sardalya Ekmek</span><span class="dots"></span><span class="price">250 ₺</span></li>
+        <li class="row"><span class="item-name">Hamsi Ekmek</span><span class="dots"></span><span class="price">₺</span></li>
+        <li class="row"><span class="item-name">Sardalya Ekmek</span><span class="dots"></span><span class="price">₺</span></li>
         <li class="row"><span class="item-name">Kalamar Ekmek</span><span class="dots"></span><span class="price">₺</span></li>
         <li class="row"><span class="item-name">Mezgit Ekmek</span><span class="dots"></span><span class="price">₺</span></li>
         <li class="row"><span class="item-name">Midye Ekmek</span><span class="dots"></span><span class="price">₺</span></li>
@@ -197,6 +227,16 @@
       <p class="afiyet">Afiyet Olsun...</p>
       <div class="footer-line"></div>
       <div class="anchor-mark" style="margin-top: 8px;">⚓</div>
+      <div class="insta-wrap">
+        <a class="insta-box" href="https://instagram.com/balikciharun" target="_blank" rel="noopener noreferrer">
+          <svg class="insta-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5.5" ry="5.5" fill="none" stroke="currentColor" stroke-width="2.4" />
+            <circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.4" />
+            <circle cx="17.6" cy="6.4" r="1.35" fill="currentColor" />
+          </svg>
+          <span>balikciharun</span>
+        </a>
+      </div>
     </footer>
   </main>
 </body>
