@@ -1,79 +1,66 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Balıkçı Harun — Menü</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Great+Vibes&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Great+Vibes&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --logo-bg: #DADCCF;
+      --bg: #ffffff;
       --ink: #111111;
       --navy: #14324d;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
       min-height: 100%;
       width: 100%;
-      background-color: var(--logo-bg);
+      background-color: var(--bg);
       color: var(--ink);
-      font-family: "Montserrat", Arial, sans-serif;
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     }
-
     body {
       padding: 18px 12px 44px;
       display: flex;
       justify-content: center;
     }
-
     .menu-sheet {
       position: relative;
       width: 100%;
       max-width: 680px;
-      background-color: var(--logo-bg);
+      background-color: var(--bg);
       padding: 34px 26px 34px;
       border: 8px solid var(--navy);
       outline: 2px dashed rgba(20, 50, 77, 0.45);
       outline-offset: -6px;
     }
-
     .header {
       text-align: center;
-      margin-bottom: 18px;
-      background-color: var(--logo-bg);
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid rgba(20, 50, 77, 0.25);
     }
-
-    .logo-img {
-      width: 100%;
-      max-width: 340px;
-      height: auto;
-      display: block;
-      margin: 0 auto 6px;
-      mix-blend-mode: multiply;
+    .brand-title {
+      margin: 0;
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 800;
+      font-size: clamp(26px, 6.5vw, 38px);
+      letter-spacing: 2px;
+      color: var(--navy);
     }
-
     .section {
       margin-top: 24px;
     }
-
     .sec-banner {
       display: flex;
       align-items: center;
       gap: 12px;
       margin-bottom: 12px;
     }
-
     .sec-banner::before,
     .sec-banner::after {
       content: "";
@@ -82,10 +69,9 @@
       background: var(--ink);
       opacity: 0.35;
     }
-
     .sec-pill {
       background: var(--navy);
-      color: var(--logo-bg);
+      color: var(--bg);
       padding: 7px 22px;
       border-radius: 999px;
       font-family: "Cinzel", Georgia, serif;
@@ -97,7 +83,6 @@
       gap: 10px;
       white-space: nowrap;
     }
-
     .items {
       list-style: none;
       margin: 0;
@@ -105,7 +90,6 @@
       display: grid;
       gap: 9px;
     }
-
     .row {
       display: flex;
       align-items: baseline;
@@ -115,18 +99,15 @@
       color: var(--ink);
       line-height: 1.35;
     }
-
     .item-name {
       flex-shrink: 0;
     }
-
     .dots {
       flex: 1;
       border-bottom: 2px dotted rgba(17, 17, 17, 0.45);
       transform: translateY(-4px);
       min-width: 18px;
     }
-
     .price {
       flex-shrink: 0;
       min-width: 44px;
@@ -134,12 +115,10 @@
       font-weight: 800;
       color: var(--ink);
     }
-
     .footer {
       margin-top: 30px;
       text-align: center;
     }
-
     .afiyet {
       font-family: "Great Vibes", cursive;
       font-size: clamp(38px, 9vw, 56px);
@@ -147,7 +126,6 @@
       line-height: 1.05;
       margin: 0;
     }
-
     .footer-line {
       margin: 10px auto 0;
       width: 78%;
@@ -155,18 +133,15 @@
       background: var(--ink);
       opacity: 0.35;
     }
-
     .anchor-mark {
       font-size: 15px;
       line-height: 1;
     }
-
     @media (max-width: 480px) {
       .menu-sheet {
         padding: 24px 14px 26px;
         border-width: 6px;
       }
-
       .sec-pill {
         padding: 6px 14px;
         letter-spacing: 1px;
@@ -174,24 +149,16 @@
     }
   </style>
 </head>
-
 <body>
-
   <main class="menu-sheet">
-
     <header class="header">
-      <img src="logo.png" alt="Balıkçı Harun Logosu" class="logo-img">
+      <h1 class="brand-title">BALIKÇI HARUN</h1>
     </header>
 
     <section class="section">
       <div class="sec-banner">
-        <div class="sec-pill">
-          <span class="anchor-mark">⚓</span>
-          IZGARALAR
-          <span class="anchor-mark">⚓</span>
-        </div>
+        <div class="sec-pill"><span class="anchor-mark">⚓</span> IZGARALAR <span class="anchor-mark">⚓</span></div>
       </div>
-
       <ul class="items">
         <li class="row"><span class="item-name">Çipura Izgara</span><span class="dots"></span><span class="price">₺</span></li>
         <li class="row"><span class="item-name">Levrek Izgara</span><span class="dots"></span><span class="price">₺</span></li>
@@ -201,13 +168,8 @@
 
     <section class="section">
       <div class="sec-banner">
-        <div class="sec-pill">
-          <span class="anchor-mark">⚓</span>
-          TAVALAR
-          <span class="anchor-mark">⚓</span>
-        </div>
+        <div class="sec-pill"><span class="anchor-mark">⚓</span> TAVALAR <span class="anchor-mark">⚓</span></div>
       </div>
-
       <ul class="items">
         <li class="row"><span class="item-name">Sardalya Tava</span><span class="dots"></span><span class="price">₺</span></li>
         <li class="row"><span class="item-name">Hamsi Tava</span><span class="dots"></span><span class="price">₺</span></li>
@@ -219,13 +181,8 @@
 
     <section class="section">
       <div class="sec-banner">
-        <div class="sec-pill">
-          <span class="anchor-mark">⚓</span>
-          BALIK EKMEK
-          <span class="anchor-mark">⚓</span>
-        </div>
+        <div class="sec-pill"><span class="anchor-mark">⚓</span> BALIK EKMEK <span class="anchor-mark">⚓</span></div>
       </div>
-
       <ul class="items">
         <li class="row"><span class="item-name">Hamsi Ekmek</span><span class="dots"></span><span class="price">₺</span></li>
         <li class="row"><span class="item-name">Sardalya Ekmek</span><span class="dots"></span><span class="price">₺</span></li>
@@ -241,8 +198,6 @@
       <div class="footer-line"></div>
       <div class="anchor-mark" style="margin-top: 8px;">⚓</div>
     </footer>
-
   </main>
-
 </body>
 </html>
